@@ -21,6 +21,9 @@ state = {
     "available": MAX_SPACES,
     "barrier": "CLOSED",
     "sensor_distance": None,
+    "entry_distance": None,
+    "exit_distance": None,
+    "last_event": "—",
     "connection": "SIMULATION" if SIMULATION_MODE else "CONNECTING",
     "last_updated": None,
 }
@@ -45,6 +48,21 @@ def apply_hardware_message(payload):
             state["vehicles"] = max(0, int(payload["vehicles"]))
         if "distance" in payload:
             state["sensor_distance"] = float(payload["distance"])
+        if "entry_distance" in payload:
+            state["entry_distance"] = float(payload["entry_distance"])
+        if "exit_distance" in payload:
+            state["exit_distance"] = float(payload["exit_distance"])
+        if payload.get("event") not in (None, "", "NONE"):
+            event = str(payload["event"])
+            state["last_event"] = event
+            labels = {
+                "ENTRY": ("Vehicle entered", "success"),
+                "EXIT": ("Vehicle exited", "info"),
+                "FULL": ("Entry blocked: parking full", "warning"),
+                "UNEXPECTED_EXIT": ("Exit detected while counter was zero", "warning"),
+            }
+            if event in labels:
+                add_event(*labels[event])
         if "barrier" in payload:
             state["barrier"] = "OPEN" if str(payload["barrier"]).upper() == "OPEN" else "CLOSED"
         state["connection"] = "ONLINE"
