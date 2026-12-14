@@ -1,3 +1,9 @@
+import os
+import sys
+
+# Ensure the repository root is importable in GitHub Actions and local runs.
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
 import app as parking_app
 
 
