@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>SmartPark | Parking Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-icon">P</span><span>Smart<span class="accent">Park</span><small>MANAGEMENT SYSTEM</small></span></a>
+    <div class="top-actions"><span class="live-dot"></span><span id="connection">CONNECTING</span><span class="mode" id="mode">DEMO</span></div>
+  </header>
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">PARKING OVERVIEW</p><h1>Good day. <span class="muted">Here's your parking status.</span></h1><p class="sub">Monitor capacity, barrier activity and system events in real time.</p></div>
+      <div class="updated">LAST UPDATED <strong id="updated">—</strong></div>
+    </section>
+    <section class="stats">
+      <article class="stat-card"><div class="stat-head"><span>Total spaces</span><span class="stat-icon">▦</span></div><strong id="total">10</strong><small>Parking capacity</small></article>
+      <article class="stat-card"><div class="stat-head"><span>Occupied</span><span class="stat-icon orange">▣</span></div><strong id="occupied">0</strong><small>Spaces in use</small></article>
+      <article class="stat-card"><div class="stat-head"><span>Available</span><span class="stat-icon green">✓</span></div><strong id="available">10</strong><small>Spaces remaining</small></article>
+      <article class="stat-card"><div class="stat-head"><span>Barrier</span><span class="stat-icon">↕</span></div><strong class="barrier-value" id="barrier">CLOSED</strong><small>Entrance gate status</small></article>
+    </section>
+    <section class="content-grid">
+      <article class="panel occupancy-panel">
+        <div class="panel-title"><div><p class="eyebrow">CAPACITY</p><h2>Parking occupancy</h2></div><span class="pill" id="percent">0% USED</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+        <div class="capacity-labels"><span><b id="occupied-label">0</b> occupied</span><span><b id="available-label">10</b> available</span></div>
+        <div class="spaces" id="spaces"></div>
+        <p class="note">Each tile represents one parking space. This prototype's simulated figures are for demonstration.</p>
+      </article>
+      <article class="panel system-panel">
+        <div class="panel-title"><div><p class="eyebrow">HARDWARE</p><h2>System monitor</h2></div><span class="monitor-symbol">⌁</span></div>
+        <div class="monitor-row"><span>Connection</span><strong id="connection-detail">SIMULATION</strong></div>
+        <div class="monitor-row"><span>Sensor distance</span><strong id="distance">—</strong></div>
+        <div class="monitor-row"><span>Barrier position</span><strong id="barrier-detail">CLOSED</strong></div>
+        <div class="monitor-row"><span>Operating mode</span><strong id="mode-detail">SIMULATION</strong></div>
+        <div class="hardware-tip">For physical Arduino monitoring, run the Python server on a computer connected to the board by USB.</div>
+      </article>
+    </section>
+    <section class="panel activity-panel">
+      <div class="panel-title"><div><p class="eyebrow">SYSTEM LOG</p><h2>Recent activity</h2></div><span class="pill neutral">LATEST EVENTS</span></div>
+      <div id="events" class="events"><p class="empty">Waiting for system events…</p></div>
+    </section>
+    <footer>SMARTPARK <span>•</span> Arduino + Python prototype <span>•</span> <a href="/health">System health</a></footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
