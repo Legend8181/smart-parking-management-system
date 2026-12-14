@@ -1,9 +1,9 @@
-# Wiring guide
+# Wiring guide — dual-sensor version
 
 ## Components
 - Arduino UNO
-- HC-SR04 ultrasonic sensor
-- Servo motor
+- 2 × HC-SR04 ultrasonic sensors (one at entry, one at exit)
+- Servo motor for the barrier
 - 16x2 LCD with I2C backpack
 - Jumper wires and suitable regulated power supply
 
@@ -11,23 +11,31 @@
 
 | Component | Arduino UNO |
 |---|---|
-| HC-SR04 VCC | 5V |
-| HC-SR04 GND | GND |
-| HC-SR04 TRIG | D9 |
-| HC-SR04 ECHO | D10 |
+| Entry HC-SR04 VCC / GND | 5V / GND |
+| Entry TRIG / ECHO | D9 / D10 |
+| Exit HC-SR04 VCC / GND | 5V / GND |
+| Exit TRIG / ECHO | D11 / D12 |
 | Servo signal | D6 |
-| LCD SDA | A4 |
-| LCD SCL | A5 |
-| LCD VCC/GND | 5V/GND |
+| LCD SDA / SCL | A4 / A5 |
+| LCD VCC / GND | 5V / GND |
 
-Power a servo from an appropriately rated external 5V supply if needed; connect the supply ground to Arduino GND. Do not overload the Arduino 5V pin.
+Power the servo from an appropriately rated external 5V supply if needed. Connect external supply ground to Arduino GND. Do not overload the Arduino 5V pin.
+
+## Sensor placement and direction logic
+Install the two sensors in sequence along a single, narrow vehicle lane:
+- Entry sensor first, then exit sensor: detected as an arrival.
+- Exit sensor first, then entry sensor: detected as a departure.
+
+Aim each sensor across the vehicle path at a height and angle that detects a vehicle body. Keep them far enough apart to avoid simultaneous triggering, but close enough that a vehicle passes the second sensor within the configured 1.8-second sequence window. Adjust placement and DETECTION_CM during testing.
+
+The sketch requires both sensors to clear before another crossing. This remains a prototype: tailgating, reversing, pedestrians, unusual vehicle shapes and simultaneous triggers can cause errors. A commercial installation needs a controlled lane, additional validation and fail-safe barrier hardware.
 
 ## Upload and test
 1. Install the LiquidCrystal_I2C library in Arduino IDE.
 2. Select Arduino UNO and the correct serial port.
-3. Upload `arduino/parking_system.ino`.
-4. Open Serial Monitor at 9600 baud to inspect JSON status messages.
-5. Run the Flask app on the same computer with `SIMULATION_MODE=false` and `SERIAL_PORT` set to the board's port.
+3. Upload arduino/parking_system.ino.
+4. Open Serial Monitor at 9600 baud. Each JSON line reports vehicle count, available spaces, both sensor distances, barrier state and latest event.
+5. For physical dashboard monitoring, run Flask on the same computer connected to Arduino, with SIMULATION_MODE=false and SERIAL_PORT set to the board's port.
 
-## Sensor limitation
-This sketch uses one entrance sensor. It counts detected arrivals but does not identify departures. A reliable real parking counter needs separate entry and exit sensing (ideally two sensors per lane for direction sequencing), plus logic to reject tailgating and repeated triggers. Do not use this prototype's count as a safety-critical or commercial availability system.
+## Cloud limitation
+Render cannot read a USB serial port attached to your personal computer. Keep the hosted dashboard in simulation mode, or build a separate authenticated network gateway for cloud telemetry.
