@@ -51,7 +51,9 @@ async function refresh() {
     byId("progress").style.width = data.occupancy_percent + "%";
     byId("connection").textContent = data.connection;
     byId("connection-detail").textContent = data.connection;
-    byId("distance").textContent = data.sensor_distance == null ? "—" : data.sensor_distance + " cm";
+    byId("entry-distance").textContent = data.entry_distance == null ? "—" : data.entry_distance + " cm";
+    byId("exit-distance").textContent = data.exit_distance == null ? "—" : data.exit_distance + " cm";
+    byId("last-event").textContent = data.last_event || "—";
     byId("barrier-detail").textContent = data.barrier;
     byId("mode").textContent = data.mode === "SIMULATION" ? "DEMO MODE" : "HARDWARE";
     byId("mode-detail").textContent = data.mode;
